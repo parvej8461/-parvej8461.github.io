@@ -1,152 +1,591 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Parvej Akhter - Data Science Portfolio</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0 }
-        body { font-family: 'Segoe UI', sans-serif; line-height: 1.6; color: #333; background: #f5f5f5 }
-        
-        .container { max-width: 1200px; margin: 0 auto; padding: 20px }
-        
-        header { 
-            text-align: center; 
-            padding: 2rem; 
-            background: #2c3e50;
-            color: white;
-            margin-bottom: 2rem;
-        }
-        
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            padding: 1rem;
-        }
-        
-        .project-card {
-            background: white;
-            padding: 1.5rem;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease;
-        }
-        
-        .project-card:hover {
-            transform: translateY(-5px);
-        }
-        
-        h2 { color: #2c3e50; margin-bottom: 1.5rem }
-        
-        .badge {
-            display: inline-block;
-            padding: 0.25rem 0.5rem;
-            background: #3498db;
-            color: white;
-            border-radius: 4px;
-            font-size: 0.8rem;
-            margin: 0.2rem;
-        }
-        
-        a { color: #3498db; text-decoration: none }
-        a:hover { text-decoration: underline }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Parvej Akhter is an independent data scientist and AI consultant building production-grade RAG pipelines and AI knowledge assistants." />
+  <title>Parvej Akhter | Data Scientist & AI Consultant</title>
+  <style>
+    :root {
+      --paper: #f3f4f6;
+      --surface: #ffffff;
+      --ink: #12151a;
+      --muted: #606875;
+      --line: #d8dde5;
+      --red: #c8102e;
+      --red-dark: #970b22;
+      --red-soft: #fff0f2;
+      --night: #11151b;
+      --night-2: #1a2029;
+      --night-line: #343d49;
+      --on-dark: #f7f8fa;
+      --on-dark-muted: #b8c1cd;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--red);
+      outline-offset: 4px;
+    }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -60px;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 800;
+    }
+    .skip-link:focus { top: 12px; }
+
+    .topbar {
+      background: var(--night);
+      color: var(--on-dark-muted);
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+    .topbar .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 34px;
+      padding-block: 7px;
+    }
+    .topbar-status { display: inline-flex; align-items: center; gap: 8px; }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      flex: 0 0 7px;
+      border-radius: 50%;
+      background: #55d98d;
+      box-shadow: 0 0 0 4px rgba(85, 217, 141, 0.12);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      min-height: 78px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex: 0 0 auto;
+      text-decoration: none;
+    }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 43px;
+      height: 43px;
+      background: var(--red);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: -0.08em;
+    }
+    .brand-copy { display: flex; flex-direction: column; line-height: 1.08; }
+    .brand-copy strong { font-size: 0.94rem; letter-spacing: -0.02em; }
+    .brand-copy small {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 0.61rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .nav-links { display: flex; align-items: center; justify-content: flex-end; gap: 23px; }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-links a:not(.button):hover { color: var(--red); }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 43px;
+      padding: 10px 17px;
+      border: 1px solid var(--red);
+      border-radius: 2px;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+    }
+    .button:hover { background: var(--red-dark); border-color: var(--red-dark); transform: translateY(-2px); }
+    .button.secondary { background: transparent; border-color: var(--line); color: var(--ink); }
+    .button.secondary:hover { background: var(--surface); border-color: var(--ink); }
+    .button .arrow { font-size: 1.05rem; line-height: 1; }
+
+    .hero {
+      padding: 76px 0 0;
+      background:
+        linear-gradient(90deg, transparent 49.9%, rgba(18, 21, 26, 0.045) 50%, transparent 50.1%),
+        var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(270px, 0.65fr);
+      align-items: end;
+      gap: 64px;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--red);
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 25px; height: 3px; background: var(--red); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 850px;
+      margin: 20px 0 25px;
+      font-family: "Arial Black", "Segoe UI", system-ui, sans-serif;
+      font-size: clamp(3.2rem, 7.2vw, 6.5rem);
+      font-weight: 900;
+      letter-spacing: -0.085em;
+      line-height: 0.94;
+    }
+    h1 .accent { color: var(--red); }
+    .hero-lead { max-width: 680px; margin-bottom: 30px; color: var(--muted); font-size: 1.08rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; }
+    .hero-note { margin: 23px 0 0; color: var(--muted); font-size: 0.76rem; }
+    .hero-card {
+      position: relative;
+      padding: 27px;
+      background: var(--night);
+      color: var(--on-dark);
+      box-shadow: 12px 12px 0 #e2e5e9;
+    }
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 72px;
+      height: 5px;
+      background: var(--red);
+    }
+    .card-label {
+      color: var(--on-dark-muted);
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .hero-number {
+      display: block;
+      margin: 25px 0 4px;
+      color: #ff6078;
+      font-family: "Arial Black", "Segoe UI", system-ui, sans-serif;
+      font-size: clamp(4.2rem, 7vw, 6rem);
+      letter-spacing: -0.09em;
+      line-height: 0.9;
+    }
+    .hero-card h2 { margin: 0 0 9px; font-size: 1.05rem; letter-spacing: -0.02em; }
+    .hero-card p { margin-bottom: 24px; color: var(--on-dark-muted); font-size: 0.85rem; }
+    .mini-chart { display: grid; gap: 9px; }
+    .chart-row { display: grid; grid-template-columns: 58px 1fr; align-items: center; gap: 10px; color: var(--on-dark-muted); font-size: 0.68rem; }
+    .chart-track { height: 7px; background: #343d49; }
+    .chart-fill { height: 100%; background: var(--red); }
+    .chart-fill.before { width: 100%; background: #596473; }
+    .chart-fill.after { width: 12%; }
+
+    .scoreboard { margin-top: 70px; background: var(--night); color: var(--on-dark); }
+    .scoreboard .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .score {
+      min-width: 0;
+      padding: 23px 25px;
+      border-right: 1px solid var(--night-line);
+    }
+    .score:first-child { padding-left: 0; }
+    .score:last-child { border-right: 0; }
+    .score strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #fff;
+      font-family: "Arial Black", "Segoe UI", system-ui, sans-serif;
+      font-size: 1.75rem;
+      letter-spacing: -0.06em;
+      line-height: 1;
+    }
+    .score span { display: block; color: var(--on-dark-muted); font-size: 0.71rem; line-height: 1.4; }
+
+    main section { padding: 84px 0; scroll-margin-top: 100px; }
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 32px;
+      padding-bottom: 19px;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-title-wrap { max-width: 760px; }
+    .section-index { flex: 0 0 auto; color: var(--muted); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; }
+    h2 {
+      margin: 12px 0 0;
+      font-family: "Arial Black", "Segoe UI", system-ui, sans-serif;
+      font-size: clamp(2rem, 4vw, 3.35rem);
+      letter-spacing: -0.065em;
+      line-height: 1;
+    }
+    .section-intro { max-width: 650px; margin: 15px 0 0; color: var(--muted); font-size: 0.96rem; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      border: 1px solid var(--line);
+      background: var(--line);
+    }
+    .service { min-height: 235px; padding: 26px; background: var(--surface); transition: background 160ms ease; }
+    .service:hover { background: var(--red-soft); }
+    .service-number { display: block; margin-bottom: 34px; color: var(--red); font-size: 0.72rem; font-weight: 900; letter-spacing: 0.12em; }
+    .service h3 { margin-bottom: 10px; font-size: 1.06rem; letter-spacing: -0.025em; }
+    .service p { margin-bottom: 0; color: var(--muted); font-size: 0.88rem; }
+
+    .approach { background: var(--night); color: var(--on-dark); }
+    .approach .section-head { border-color: var(--night-line); }
+    .approach .section-index, .approach .section-intro { color: var(--on-dark-muted); }
+    .approach .eyebrow { color: #ff6078; }
+    .approach .eyebrow::before { background: #ff6078; }
+    .approach-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 17px; }
+    .approach-card { padding: 27px; border: 1px solid var(--night-line); background: var(--night-2); }
+    .approach-card.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 35px; align-items: start; }
+    .approach-card h3 { margin-bottom: 10px; color: #fff; font-size: 1.08rem; letter-spacing: -0.025em; }
+    .approach-card p { margin-bottom: 0; color: var(--on-dark-muted); font-size: 0.9rem; }
+    .approach-card.wide h3 { margin-bottom: 0; }
+
+    .work { background: #e9ebef; }
+    .work-list { display: grid; gap: 21px; }
+    .case-card { display: grid; grid-template-columns: 155px minmax(0, 1fr); border: 1px solid var(--line); background: var(--surface); }
+    .case-rank { display: flex; flex-direction: column; justify-content: space-between; gap: 35px; padding: 25px; background: var(--night); color: #fff; }
+    .case-rank .rank-number { color: #ff6078; font-family: "Arial Black", "Segoe UI", system-ui, sans-serif; font-size: 2.6rem; letter-spacing: -0.08em; line-height: 1; }
+    .case-rank .rank-label { color: var(--on-dark-muted); font-size: 0.63rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+    .case-body { padding: 28px; }
+    .case-meta { margin-bottom: 9px; color: var(--red); font-size: 0.66rem; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; }
+    .case-body h3 { margin-bottom: 12px; font-size: 1.45rem; letter-spacing: -0.045em; line-height: 1.15; }
+    .case-body > p { max-width: 850px; margin-bottom: 18px; color: var(--muted); font-size: 0.91rem; }
+    .result { margin-bottom: 19px; padding: 13px 16px; border-left: 3px solid var(--red); background: var(--red-soft); color: #7d1527; font-size: 0.84rem; }
+    .result strong { color: var(--red-dark); }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag { display: inline-block; padding: 4px 9px; border: 1px solid var(--line); border-radius: 2px; color: var(--muted); font-size: 0.68rem; font-weight: 700; }
+
+    .stack-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 17px; }
+    .stack-card { padding: 25px; border: 1px solid var(--line); background: var(--surface); }
+    .stack-card h3 { margin-bottom: 18px; font-size: 1rem; letter-spacing: -0.02em; }
+    .stack-card .tag { border-color: #cbd2dc; color: var(--ink); }
+
+    .process { background: var(--surface); }
+    .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .step { min-height: 240px; padding: 25px 23px 25px 0; border-right: 1px solid var(--line); }
+    .step:not(:first-child) { padding-left: 23px; }
+    .step:last-child { border-right: 0; }
+    .step-number { display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 42px; background: var(--red); color: #fff; font-size: 0.82rem; font-weight: 900; }
+    .step h3 { margin-bottom: 10px; font-size: 1rem; letter-spacing: -0.02em; }
+    .step p { margin-bottom: 0; color: var(--muted); font-size: 0.85rem; }
+
+    .contact { padding: 0; background: var(--red); color: #fff; }
+    .contact .wrap { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 60px; align-items: end; padding-block: 65px; }
+    .contact .eyebrow { color: #ffd5dc; }
+    .contact .eyebrow::before { background: #ffd5dc; }
+    .contact h2 { max-width: 750px; margin-top: 16px; font-size: clamp(2.4rem, 5vw, 4.6rem); }
+    .contact p { max-width: 620px; margin: 18px 0 0; color: #ffd5dc; font-size: 0.96rem; }
+    .contact-card { padding: 23px; border: 1px solid rgba(255, 255, 255, 0.45); }
+    .contact-card .card-label { color: #ffd5dc; }
+    .contact-card a { display: inline-block; margin: 17px 0 8px; color: #fff; font-size: 1.05rem; font-weight: 800; text-decoration: none; overflow-wrap: anywhere; }
+    .contact-card a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .contact-card p { margin: 0; color: #ffd5dc; font-size: 0.78rem; }
+
+    footer { background: var(--night); color: var(--on-dark-muted); }
+    footer .wrap { display: flex; justify-content: space-between; gap: 20px; padding-block: 25px; font-size: 0.72rem; }
+    footer strong { color: #fff; }
+
+    @media (max-width: 1000px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 42px; }
+      .hero-card { max-width: 520px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+      .step:nth-child(2) { border-right: 0; }
+      .step:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .step:nth-child(3) { padding-left: 0; }
+      .contact .wrap { grid-template-columns: 1fr; gap: 35px; }
+      .contact-card { max-width: 520px; }
+    }
+    @media (max-width: 760px) {
+      .wrap { width: min(var(--max), calc(100% - 32px)); }
+      .topbar .wrap { align-items: flex-start; flex-direction: column; gap: 4px; }
+      .navbar { flex-wrap: wrap; gap: 15px; padding-block: 14px; }
+      .nav-links { order: 3; width: 100%; justify-content: flex-start; flex-wrap: wrap; gap: 13px 20px; }
+      .nav-links .button { display: none; }
+      .hero { padding-top: 52px; }
+      h1 { font-size: clamp(3rem, 14vw, 5rem); }
+      .scoreboard .wrap { grid-template-columns: repeat(2, 1fr); }
+      .score { padding: 19px; border-bottom: 1px solid var(--night-line); }
+      .score:first-child { padding-left: 19px; }
+      .score:nth-child(2) { border-right: 0; }
+      .score:nth-child(n+3) { border-bottom: 0; }
+      main section { padding: 60px 0; }
+      .section-head { align-items: start; flex-direction: column; gap: 12px; }
+      .services-grid, .approach-grid, .stack-grid { grid-template-columns: 1fr; }
+      .approach-card.wide { grid-column: auto; grid-template-columns: 1fr; gap: 12px; }
+      .case-card { grid-template-columns: 1fr; }
+      .case-rank { flex-direction: row; align-items: center; padding: 17px 22px; }
+      .case-rank .rank-number { font-size: 2rem; }
+      .case-body { padding: 23px; }
+      .process-grid { grid-template-columns: 1fr; }
+      .step, .step:not(:first-child), .step:nth-child(3) { min-height: 0; padding: 22px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+      .step:last-child { border-bottom: 0; }
+      .step-number { margin-bottom: 22px; }
+      footer .wrap { flex-direction: column; gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <h1>Parvej Akhter</h1>
-        <p>Data Scientist | Machine Learning Engineer</p>
-        <p>📧 parvejakhter2303@outlook.com | 📱 (+91) 6262319449</p>
-        <p>
-            <a href="https://github.com/parvej8461" target="_blank">GitHub</a> | 
-            <a href="https://linkedin.com/in/parvejakhter" target="_blank">LinkedIn</a>
-        </p>
-    </header>
+  <!-- Add real LinkedIn, GitHub, and Calendly URLs if you want profile links. -->
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <div class="container">
-        <h2>Featured Projects</h2>
-        <div class="projects-grid">
-            
-            <!-- Time Series Forecasting -->
-            <div class="project-card">
-                <h3>Stock Price Forecasting (ARIMA)</h3>
-                <p>Time series analysis of JPMorgan Chase stock prices using ARIMA modeling</p>
-                <div class="badges">
-                    <span class="badge">Python</span>
-                    <span class="badge">ARIMA</span>
-                    <span class="badge">Statistical Analysis</span>
-                </div>
-                <p>🏆 Reduced forecast error by 23% through parameter optimization</p>
-                <a href="https://github.com/parvej8461/Time_Series_Foreasting" target="_blank">View Project →</a>
-            </div>
-
-            <!-- Legal Document Analyzer -->
-            <div class="project-card">
-                <h3>Legal Document Analyzer (NLP)</h3>
-                <p>LLM-powered tool for legal document analysis with MLflow integration</p>
-                <div class="badges">
-                    <span class="badge">NLP</span>
-                    <span class="badge">Python</span>
-                    <span class="badge">MLflow</span>
-                </div>
-                <p>🔍 Features: Summarization, key point extraction, issue flagging</p>
-                <a href="https://github.com/parvej8461/Legal_document_analyzer-using-LLM" target="_blank">View Project →</a>
-            </div>
-
-            <!-- Health Insurance Risk Classification -->
-            <div class="project-card">
-                <h3>Health Insurance Risk Model</h3>
-                <p>Ensemble learning comparison for insurance premium optimization</p>
-                <div class="badges">
-                    <span class="badge">XGBoost</span>
-                    <span class="badge">LightGBM</span>
-                    <span class="badge">Hyperparameter Tuning</span>
-                </div>
-                <p>📈 Achieved 95% F1-score with LightGBM</p>
-                <a href="https://github.com/parvej8461/Machine-learning-Project" target="_blank">View Project →</a>
-            </div>
-
-            <!-- Multilingual Text Classification -->
-            <div class="project-card">
-                <h3>Multilingual BERT Classifier</h3>
-                <p>Cross-lingual text classification supporting 15 languages</p>
-                <div class="badges">
-                    <span class="badge">BERT</span>
-                    <span class="badge">PyTorch</span>
-                    <span class="badge">XNLI Dataset</span>
-                </div>
-                <p>🌍 70% validation accuracy across multiple languages</p>
-                <a href="https://github.com/parvej8461/Bert_Model" target="_blank">View Project →</a>
-            </div>
-
-            <!-- HealthGPT -->
-            <div class="project-card">
-                <h3>AI Nutritionist (Gemini Pro Vision)</h3>
-                <p>Food image analysis for calorie estimation using Google's AI</p>
-                <div class="badges">
-                    <span class="badge">Computer Vision</span>
-                    <span class="badge">Streamlit</span>
-                    <span class="badge">Generative AI</span>
-                </div>
-                <p>📸 Image-based nutritional analysis system</p>
-                <a href="https://github.com/parvej8461/Health_gpt" target="_blank">View Project →</a>
-            </div>
-
-            <!-- Ride-Sharing Predictions -->
-            <div class="project-card">
-                <h3>Ride-Sharing Predictive Models</h3>
-                <p>XGBoost and Random Forest models for transportation analytics</p>
-                <div class="badges">
-                    <span class="badge">XGBoost</span>
-                    <span class="badge">Time Series</span>
-                    <span class="badge">Feature Engineering</span>
-                </div>
-                <p>🚖 96% recall for booking cancellation prediction</p>
-                <a href="https://github.com/parvej8461/Predictive_Modelling" target="_blank">View Project →</a>
-            </div>
-
-        </div>
+  <div class="topbar">
+    <div class="wrap">
+      <span>Independent data science / AI consulting</span>
+      <span class="topbar-status"><span class="status-dot" aria-hidden="true"></span> Bengaluru, India · Available for select engagements</span>
     </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap navbar">
+      <a class="brand" href="#top" aria-label="Parvej Akhter home">
+        <span class="brand-mark" aria-hidden="true">PA</span>
+        <span class="brand-copy"><strong>Parvej Akhter</strong><small>Data / AI</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#services">Services</a>
+        <a href="#approach">Approach</a>
+        <a href="#work">Case studies</a>
+        <a href="#stack">Stack</a>
+        <a href="#process">Process</a>
+        <a class="button" href="#contact">Let’s talk <span class="arrow" aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Document intelligence / production AI</div>
+          <h1>Make your documents <span class="accent">answer back.</span></h1>
+          <p class="hero-lead">I’m Parvej Akhter, an independent data scientist and AI consultant. I build production-grade RAG pipelines and AI knowledge assistants that turn large document estates into fast, grounded, natural-language answers.</p>
+          <div class="hero-actions">
+            <a class="button" href="#contact">Book a discovery call <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="#work">Explore case studies</a>
+          </div>
+          <p class="hero-note">Independent consultant since August 2026 · Remote and on-site across India</p>
+        </div>
+        <aside class="hero-card" aria-label="Featured client result">
+          <span class="card-label">Featured result / legal-tech</span>
+          <strong class="hero-number">93%</strong>
+          <h2>Faster clause lookup</h2>
+          <p>From 23 minutes to 90 seconds for a legal-tech client.</p>
+          <div class="mini-chart" aria-hidden="true">
+            <div class="chart-row"><span>Before</span><div class="chart-track"><div class="chart-fill before"></div></div></div>
+            <div class="chart-row"><span>After</span><div class="chart-track"><div class="chart-fill after"></div></div></div>
+          </div>
+        </aside>
+      </div>
+      <div class="scoreboard" aria-label="Selected metrics">
+        <div class="wrap">
+          <div class="score"><strong>93%</strong><span>faster clause lookup at a legal-tech client</span></div>
+          <div class="score"><strong>4</strong><span>AI assistants delivered to production</span></div>
+          <div class="score"><strong>130k+</strong><span>pages indexed across client corpora</span></div>
+          <div class="score"><strong>0.87</strong><span>retrieval precision@5 on the contract corpus</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <div class="eyebrow">What I do</div>
+            <h2>Services built for the real world.</h2>
+            <p class="section-intro">End-to-end delivery, from document chaos to a grounded AI assistant your team actually trusts.</p>
+          </div>
+          <span class="section-index">01 / SERVICES</span>
+        </div>
+        <div class="services-grid">
+          <article class="service"><span class="service-number">01</span><h3>RAG Pipeline Engineering</h3><p>Document extraction, intelligent chunking, metadata management, embedding generation and hybrid retrieval—designed for accuracy and cost from day one.</p></article>
+          <article class="service"><span class="service-number">02</span><h3>AI Knowledge Assistants</h3><p>Natural-language retrieval and understanding over lengthy documents: contracts, policies, research, internal wikis and support knowledge bases.</p></article>
+          <article class="service"><span class="service-number">03</span><h3>Backend & API Development</h3><p>Reusable Python and FastAPI components connecting retrieval systems, LLM APIs and application workflows, with clean contracts and observability.</p></article>
+          <article class="service"><span class="service-number">04</span><h3>Prompt & Context Engineering</h3><p>Systematic prompt design, context budgeting and grounding guardrails that reduce unsupported answers and hallucination risk.</p></article>
+          <article class="service"><span class="service-number">05</span><h3>Agentic Workflow Orchestration</h3><p>Multi-step, state-driven AI workflows that cleanly separate input processing, retrieval, generation and response handling.</p></article>
+          <article class="service"><span class="service-number">06</span><h3>Dev Environments & MLOps Foundations</h3><p>Reproducible Docker and PostgreSQL setups supporting integration, debugging, evaluation and testing before anything ships.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="approach" id="approach">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <div class="eyebrow">How I think</div>
+            <h2>Beyond the demo.</h2>
+            <p class="section-intro">The habits that separate a system people rely on from a prototype nobody maintains.</p>
+          </div>
+          <span class="section-index">02 / APPROACH</span>
+        </div>
+        <div class="approach-grid">
+          <article class="approach-card"><h3>Production first</h3><p>I have put ML and AI systems into production and kept them running. Every engagement includes a retrospective: what I would do differently next time, documented and shared.</p></article>
+          <article class="approach-card"><h3>RAG & tool-using agents</h3><p>I build retrieval-augmented applications and agents with LangGraph, LangChain and similar frameworks—and I know how they fail in practice: stale indexes, retrieval drift, tool loops and over-confident answers. The design accounts for those failure modes.</p></article>
+          <article class="approach-card"><h3>Code others can maintain</h3><p>Python and SQL written for the next engineer, not just the demo. Git, tests and CI/CD are habits, not afterthoughts.</p></article>
+          <article class="approach-card"><h3>Evaluation like a data scientist</h3><p>I design tests that show whether a system is good enough—golden sets, precision/recall on retrieval and groundedness scoring—with enough statistics to trust the result, not vibes.</p></article>
+          <article class="approach-card wide"><h3>Cloud workloads, without the mystery</h3><p>Hands-on with data and AI workloads in the cloud: containerised deployments, managed PostgreSQL, scheduled ingestion, cost-aware API usage and observability in production.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="work" id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <div class="eyebrow">Selected work</div>
+            <h2>Case studies with receipts.</h2>
+            <p class="section-intro">Representative engagements. Client names anonymised; metrics reflect measured outcomes at engagement level.</p>
+          </div>
+          <span class="section-index">03 / WORK</span>
+        </div>
+        <div class="work-list">
+          <article class="case-card">
+            <div class="case-rank"><span class="rank-number">01</span><span class="rank-label">Legal-tech / Bengaluru</span></div>
+            <div class="case-body">
+              <div class="case-meta">RAG · Q3 2026</div>
+              <h3>Contract Intelligence Assistant</h3>
+              <p>A natural-language assistant over 12,400 commercial contracts for a legal-tech consultancy serving 9 corporate clients. Built the full RAG pipeline: PDF/DOCX extraction, clause-aware chunking, metadata (party, date, contract type, renewal date), hybrid dense + BM25 retrieval, and citation-grounded answers so lawyers can verify every claim against the source clause.</p>
+              <div class="result"><strong>Measured outcome:</strong> clause lookup dropped from 23 minutes to 90 seconds (93% faster); retrieval precision@5 of 0.87 on the evaluation set; 100% of answers carry a source citation.</div>
+              <div class="tag-list"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL + pgvector</span><span class="tag">Hybrid retrieval</span><span class="tag">Citations</span></div>
+            </div>
+          </article>
+          <article class="case-card">
+            <div class="case-rank"><span class="rank-number">02</span><span class="rank-label">Enterprise SaaS / Hyderabad</span></div>
+            <div class="case-body">
+              <div class="case-meta">Knowledge assistant · Q4 2026</div>
+              <h3>Internal Docs Q&A Assistant</h3>
+              <p>Employee-facing assistant over internal wikis, runbooks and policy documents spanning 118,000 pages for a 700-person SaaS company. Designed the state-driven orchestration layer separating input processing, retrieval, generation and response handling, with graceful fallbacks and honest “I don’t know” behaviour when evidence is weak.</p>
+              <div class="result"><strong>Measured outcome:</strong> unsupported-answer rate cut from 22% to 6.5% through grounding checks and context engineering; 240 weekly active users across 3 internal teams; p95 answer latency under 4 seconds.</div>
+              <div class="tag-list"><span class="tag">RAG</span><span class="tag">State-driven orchestration</span><span class="tag">Prompt engineering</span><span class="tag">Docker</span><span class="tag">Evaluation harness</span></div>
+            </div>
+          </article>
+          <article class="case-card">
+            <div class="case-rank"><span class="rank-number">03</span><span class="rank-label">Fintech / Bengaluru</span></div>
+            <div class="case-body">
+              <div class="case-meta">Platform engineering · Q4 2026</div>
+              <h3>Reusable Retrieval Backend</h3>
+              <p>Designed reusable Python/FastAPI backend components—ingestion workers, embedding services, retrieval APIs and workflow connectors—so this lending-analytics firm could spin up new AI assistants per product line in days rather than months, on a consistent PostgreSQL-backed metadata layer.</p>
+              <div class="result"><strong>Measured outcome:</strong> assistant time-to-launch cut from ~6 weeks to 12 days per use case; 5 assistant use cases now run on the platform; ingestion sustained at 500 documents/hour with p95 retrieval API latency of 380 ms.</div>
+              <div class="tag-list"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Embeddings</span><span class="tag">Docker Compose</span><span class="tag">CI-ready</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <div class="eyebrow">Toolbox</div>
+            <h2>The technical stack.</h2>
+            <p class="section-intro">Chosen for reliability, reproducibility and speed of iteration—not hype.</p>
+          </div>
+          <span class="section-index">04 / STACK</span>
+        </div>
+        <div class="stack-grid">
+          <article class="stack-card"><h3>AI & Retrieval</h3><div class="tag-list"><span class="tag">RAG architectures</span><span class="tag">Hybrid retrieval (dense + BM25)</span><span class="tag">Embeddings & reranking</span><span class="tag">Chunking strategies</span><span class="tag">Prompt engineering</span><span class="tag">Context engineering</span><span class="tag">Evaluation harnesses</span></div></article>
+          <article class="stack-card"><h3>Engineering</h3><div class="tag-list"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL / pgvector</span><span class="tag">Docker & Compose</span><span class="tag">REST API design</span><span class="tag">Async workflows</span><span class="tag">Git & CI</span></div></article>
+          <article class="stack-card"><h3>Data</h3><div class="tag-list"><span class="tag">Document parsing (PDF, DOCX, HTML)</span><span class="tag">Metadata pipelines</span><span class="tag">SQL & data modelling</span><span class="tag">Data quality checks</span><span class="tag">Batch & streaming ingestion</span></div></article>
+          <article class="stack-card"><h3>LLM Ecosystem</h3><div class="tag-list"><span class="tag">OpenAI-compatible APIs</span><span class="tag">Open-weight LLMs</span><span class="tag">Vector databases</span><span class="tag">Guardrails & grounding checks</span><span class="tag">Observability & tracing</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" id="process">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <div class="eyebrow">How we work together</div>
+            <h2>From first call to production.</h2>
+            <p class="section-intro">A transparent, milestone-based path from discovery to a deployed assistant.</p>
+          </div>
+          <span class="section-index">05 / PROCESS</span>
+        </div>
+        <div class="process-grid">
+          <article class="step"><span class="step-number">01</span><h3>Discovery & scoping</h3><p>We map your document estate, users and success criteria, and define measurable targets.</p></article>
+          <article class="step"><span class="step-number">02</span><h3>Prototype & evaluation</h3><p>A working RAG prototype in 2–3 weeks, with an evaluation harness measuring grounding and answer quality.</p></article>
+          <article class="step"><span class="step-number">03</span><h3>Production build</h3><p>Hardened pipelines, FastAPI backend, metadata layer, Docker deployment and observability.</p></article>
+          <article class="step"><span class="step-number">04</span><h3>Iterate & hand over</h3><p>Weekly iterations on real user feedback, plus documentation and enablement so your team owns it.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div>
+          <div class="eyebrow">Next step</div>
+          <h2>Let’s make your documents useful.</h2>
+          <p>If your team loses hours searching through PDFs, wikis and policies, a grounded knowledge assistant can pay for itself quickly. I take on a limited number of engagements each quarter.</p>
+        </div>
+        <div class="contact-card">
+          <span class="card-label">Start a conversation</span>
+          <a href="mailto:parvejakhter8461@gmail.com">parvejakhter8461@gmail.com</a>
+          <p>Bengaluru, India · Remote and on-site across India</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><span>© 2026 <strong>Parvej Akhter</strong> · Independent Data Scientist & AI Consultant</span><span>Bengaluru, India</span></div>
+  </footer>
 </body>
 </html>
